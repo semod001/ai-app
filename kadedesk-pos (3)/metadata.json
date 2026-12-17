@@ -1,0 +1,8 @@
+{
+  "name": "KadeDesk POS",
+  "description": "Modern point-of-sale register, inventory, receipts, and customer workspace with cloud sync and bilingual English/Sinhala support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "POS store profile, localization, tax, and sequence configuration owned by a single merchant.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "UID of the merchant owner."
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the store printed on receipts."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Physical store address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Store contact phone number."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["LKR", "USD", "EUR", "GBP"],
+          "description": "Active currency code."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "si"],
+          "description": "Interface language code (English or Sinhala)."
+        },
+        "taxRate": {
+          "type": "number",
+          "description": "Sales tax or VAT percentage (0-50)."
+        },
+        "lowStockThreshold": {
+          "type": "number",
+          "description": "Minimum stock level before low-stock alerts trigger."
+        },
+        "receiptFooter": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Thank-you message at the bottom of printed receipts."
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 16000,
+          "description": "Optional compressed store logo thumbnail or image URL."
+        },
+        "nextOrderSeq": {
+          "type": "number",
+          "description": "Monotonic sequence counter for human-readable order numbers."
+        },
+        "seededDemo": {
+          "type": "boolean",
+          "description": "Guard flag ensuring starter catalog seeding runs at most once."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when store was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when store was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "address",
+        "phone",
+        "currency",
+        "language",
+        "taxRate",
+        "lowStockThreshold",
+        "receiptFooter",
+        "nextOrderSeq",
+        "seededDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Sellable POS catalog item with SKU, pricing, stock count, and category.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "price": {
+          "type": "number"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "sku",
+        "category",
+        "price",
+        "cost",
+        "stock",
+        "imageUrl",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Completed or refunded POS transaction record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "cashierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "card", "qr"]
+        },
+        "amountTendered": {
+          "type": "number"
+        },
+        "changeDue": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "refunded"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "orderNumber",
+        "cashierName",
+        "customerId",
+        "customerName",
+        "itemCount",
+        "itemsSummary",
+        "subtotal",
+        "discountAmount",
+        "taxAmount",
+        "total",
+        "paymentMethod",
+        "amountTendered",
+        "changeDue",
+        "status",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual line item within an Order subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "lineTotal": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "orderId",
+        "productId",
+        "name",
+        "sku",
+        "unitPrice",
+        "quantity",
+        "lineTotal",
+        "createdAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Store customer contact and loyalty summary (PII strictly owner-isolated).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "visits": {
+          "type": "number"
+        },
+        "totalSpent": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "phone",
+        "email",
+        "visits",
+        "totalSpent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HeldOrder": {
+      "title": "HeldOrder",
+      "description": "Parked cart ticket waiting to be resumed at the register.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "discountPercent": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalPreview": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "customerId",
+        "customerName",
+        "discountPercent",
+        "note",
+        "itemCount",
+        "totalPreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HeldOrderItem": {
+      "title": "HeldOrderItem",
+      "description": "Individual line item within a HeldOrder subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "heldOrderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "heldOrderId",
+        "productId",
+        "name",
+        "sku",
+        "unitPrice",
+        "quantity",
+        "createdAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Merchant-defined product category.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Store profile and settings document keyed by merchant UID."
+    },
+    "/stores/{storeId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Custom product categories owned by the store."
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Merchant product catalog and inventory stock."
+    },
+    "/stores/{storeId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Completed and refunded POS orders."
+    },
+    "/stores/{storeId}/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items belonging to an order."
+    },
+    "/stores/{storeId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer PII and loyalty records owned by the store."
+    },
+    "/stores/{storeId}/heldOrders/{heldOrderId}": {
+      "schema": { "$ref": "#/entities/HeldOrder" },
+      "description": "Held/parked POS cart tickets."
+    },
+    "/stores/{storeId}/heldOrders/{heldOrderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/HeldOrderItem" },
+      "description": "Line items belonging to a held order."
+    }
+  }
+}
